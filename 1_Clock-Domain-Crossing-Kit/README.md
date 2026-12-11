@@ -10,7 +10,7 @@ Synthesizable SystemVerilog library for moving data safely between unrelated clo
 
 ```text
 ── Phase 1 · Spec & Planning ──
-✅[AI] Generate the spec draft for CDC-Kit: features, interfaces, parameters, clocks, resets, performance targets
+✅Write the spec draft for CDC-Kit: features, interfaces, parameters, clocks, resets, performance targets
 ✅Review and freeze the spec, assigning requirement IDs (FUNC, PARAM, CLK, RST, PERF, INTG, MAS), i.e [FUNC-3]
 ✅Write the micro-architecture (MAS): block diagram, FSMs, timing diagrams, latency/throughput budget, Artix-7 resource estimate
 ✅[AI] Ask AI to check the spec and MAS for ambiguities, untestable or missing requirements
