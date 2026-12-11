@@ -140,7 +140,7 @@ Scope limits: one clock ratio, no metastability injection, no single-domain rese
 
 **Units.** `T_x` denotes the period of clock `x`; `N` denotes `NUM_STAGES`. Latencies are expressed in active (rising) edges of the indicated clock, counted from the reference event: "edge 1" is the first edge strictly after the event, so the *k*-th edge occurs no later than `k·T` after it.
 
-**Requirement keywords.** MUST, MUST NOT, SHOULD and MAY are used as defined in RFC 2119. Only MUST / MUST NOT statements are pass/fail criteria for sign-off; SHOULD statements are measured and reported.
+**Requirement keywords.** MUST, MUST NOT, SHOULD and MAY carry their usual normative meaning. Only MUST / MUST NOT statements are pass/fail criteria for sign-off; SHOULD statements are measured and reported.
 
 **Requirement identifiers.** Normative requirements carry a bracketed identifier `[CAT-n]`, with `CAT` ∈ {`FUNC`, `PARAM`, `CLK`, `RST`, `PERF`, `INTG`} for the HAS and `MAS-<block>-n` for micro-architecture decisions (`<block>` ∈ {`SYNC`, `RST`, `PLS`, `HS`, `AF`, `XDC`}). Since baseline 1.0 the identifiers are frozen: an identifier is never renumbered or reused; a withdrawn requirement is kept in place and marked *Retired*. Other identifiers are not requirements: `CDC-Xnn` (crossings, §15), `SVA-nn` (assertions, §17), `OI-nn` (open issues, §20), `R-nn` (review findings, §20.2).
 
@@ -1086,7 +1086,7 @@ Verification methods:
 
 ## Annex A — MTBF analysis
 
-For one synchronizer:
+For one synchronizer (model from reference [8]):
 
 ```
 MTBF = e^(t_r / τ) / (T0 · f_clk · f_data)
@@ -1145,17 +1145,19 @@ Integration rules applied: [INTG-2] (64 bits never synchronized bit by bit), [IN
 
 ## Annex D — References
 
-1. C. E. Cummings, "Simulation and Synthesis Techniques for Asynchronous FIFO Design", SNUG San Jose, 2002.
-2. C. E. Cummings, P. Alfke, "Simulation and Synthesis Techniques for Asynchronous FIFO Design with Asynchronous Pointer Comparisons", SNUG San Jose, 2002.
-3. C. E. Cummings, "Clock Domain Crossing (CDC) Design & Verification Techniques Using SystemVerilog", SNUG Boston, 2008.
-4. R. Ginosar, "Metastability and Synchronizers: A Tutorial", IEEE Design & Test of Computers, 2011.
-5. AMD, UG903 — Vivado Design Suite User Guide: Using Constraints.
-6. AMD, UG906 — Vivado Design Suite User Guide: Design Analysis and Closure Techniques (`report_cdc`).
-7. AMD, UG949 — UltraFast Design Methodology Guide.
-8. AMD, UG953 / UG974 — Vivado Design Suite 7 Series / UltraScale Libraries Guide (XPM macros).
-9. AMD, UG474 — 7 Series FPGAs Configurable Logic Block User Guide (LUTRAM primitives).
-10. AMD, DS181 — Artix-7 FPGAs Data Sheet: DC and AC Switching Characteristics.
-11. IEEE Std 1800-2017 — SystemVerilog; IEEE Std 1800.2-2020 — UVM.
-12. IETF RFC 2119 — Key words for use in RFCs to Indicate Requirement Levels.
+Shared reference set of NetSwitch-4: the same ten entries, with the same numbers, appear in the specification of every IP. A specification cites only the entries it uses, by clause where possible. No book is used.
+
+| # | Reference | Used for | IPs (planned) |
+|---|---|---|---|
+| [1] | IEEE Std 802.3-2022, *IEEE Standard for Ethernet*. [IEEE SA](https://standards.ieee.org/ieee/802.3/10422/) | Frame format and FCS (Cl. 3), MAC Control and PAUSE (Cl. 31), XGMII and 10GBASE-R rates (Cl. 46, 49), minimum/maximum frame size, interframe gap | 1, 3, 4, 5 |
+| [2] | IEEE Std 802.1Q-2022, *Bridges and Bridged Networks* (carries the bridging text of the former 802.1D and the PFC text of 802.1Qbb). [IEEE SA](https://standards.ieee.org/ieee/802.1Q/10323/) | VLAN tag and PCP (Cl. 9), forwarding, learning and ageing (Cl. 8), reserved group addresses, transmission selection (Cl. 8), Priority-based Flow Control (Cl. 36) | 3, 4, 5 |
+| [3] | Arm, *AMBA AXI-Stream Protocol Specification*, IHI 0051B. [Arm](https://www.arm.com/architecture/system-architectures/amba/amba-5) | Stream interface: `tvalid`/`tready`, `tkeep`, `tlast`, `tuser` | 1, 3, 4, 5 |
+| [4] | Arm, *AMBA AXI and ACE Protocol Specification*, IHI 0022E (AXI4-Lite; later issues no longer include it). [Arm](https://www.arm.com/architecture/system-architectures/amba/amba-4) | AXI4-Lite slave: channel independence, response codes | 2 |
+| [5] | Arm, *AMBA APB Protocol Specification*, IHI 0024E. [Arm](https://www.arm.com/architecture/system-architectures/amba/amba-5) | APB4 slave: SETUP/ACCESS phases, `PREADY`, `PSLVERR` | 2 |
+| [6] | C. E. Cummings, "Simulation and Synthesis Techniques for Asynchronous FIFO Design", SNUG San Jose, 2002. [Sunburst Design](http://www.sunburst-design.com/papers/CummingsSNUG2002SJ_FIFO1.pdf) | Gray pointers, `full`/`empty` generation | 1, 3 |
+| [7] | C. E. Cummings, "Clock Domain Crossing (CDC) Design & Verification Techniques Using SystemVerilog", SNUG Boston, 2008. [Sunburst Design](http://www.sunburst-design.com/papers/CummingsSNUG2008Boston_CDC.pdf) | Synchronizers, pulse and multi-bit crossings, handshake | 1, 2 |
+| [8] | R. Ginosar, "Metastability and Synchronizers: A Tutorial", *IEEE Design & Test of Computers*, vol. 28, no. 5, pp. 23–35, 2011. [Technion](https://webee.technion.ac.il/~ran/papers/Metastability%20and%20Synchronizers.posted.pdf) | Metastability model and MTBF (Annex A) | 1 |
+| [9] | N. McKeown, "The iSLIP Scheduling Algorithm for Input-Queued Switches", *IEEE/ACM Transactions on Networking*, vol. 7, no. 2, pp. 188–201, 1999. [PDF](https://cs.utexas.edu/~venkatar/sys_perf_analysis/islip.pdf) | Virtual output queues, iSLIP, head-of-line blocking | 4 |
+| [10] | M. Shreedhar, G. Varghese, "Efficient Fair Queuing Using Deficit Round-Robin", *IEEE/ACM Transactions on Networking*, vol. 4, no. 3, 1996. [PDF](https://iqua.ece.toronto.edu/baochun/ece1771f/papers/deficitrr.pdf) | Byte-based DRR scheduler | 5 |
 
 **Disclaimer: The **design specifications and functional requirements** in this documentation were generated, structured, and refined using AI-assisted tools to emulate client-side specifications and streamline the microarchitecture planning stage.

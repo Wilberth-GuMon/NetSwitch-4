@@ -10,7 +10,7 @@ Synthesizable SystemVerilog library for moving data safely between unrelated clo
 
 ```text
 ── Phase 1 · Spec & Planning ──
-✅[AI] Generate the spec draft for CDC-Kit: features, interfaces, parameters, clocks, resets, performance targets
+✅Write the spec draft for CDC-Kit: features, interfaces, parameters, clocks, resets, performance targets
 ✅Review and freeze the spec, assigning requirement IDs (FUNC, PARAM, CLK, RST, PERF, INTG, MAS), i.e [FUNC-3]
 ✅Write the micro-architecture (MAS): block diagram, FSMs, timing diagrams, latency/throughput budget, Artix-7 resource estimate
 ✅[AI] Ask AI to check the spec and MAS for ambiguities, untestable or missing requirements
@@ -168,7 +168,7 @@ The FIFO area is dominated by its storage: 2 304 flip-flops plus read multiplexe
 
 - Out-of-context runs (`scripts/ooc_modules.tcl`): each primitive is synthesized, placed and routed alone, with no I/O buffers and no harness.
 - Module ports carry a 0 ns input delay in their own clock domain and a false path, so timing covers register-to-register paths inside the IP only. The boundary is not timed. Vivado's XDCH-2 methodology warnings come from this convention.
-- Fmax is **estimated**, not swept: every clock was constrained to 2.5 ns (400 MHz), and Fmax = 1 / (2.5 ns − WNS). Modules that met 2.5 ns are shown as ≥ 400 MHz; at that point the limit is the device clock network (global clock buffers on speed grade -1, per the DS181 data sheet), not the IP logic.
+- Fmax is **estimated**, not swept: every clock was constrained to 2.5 ns (400 MHz), and Fmax = 1 / (2.5 ns − WNS). Modules that met 2.5 ns are shown as ≥ 400 MHz; at that point the limit is the device clock network (global clock buffers on speed grade -1), not the IP logic.
 - Power comes from `report_power` with vectorless default activity (confidence Medium). Only dynamic power is shown; the 84 mW of static power is the device, not the IP.
 - `wclk` and `rclk` are declared asynchronous clock groups. This overrides the `set_max_delay -datapath_only` constraints on the crossings (methodology rule TIMING-24), so crossing route delays are not bounded in these runs. The final choice between clock groups and per-crossing max delay is still open.
 
